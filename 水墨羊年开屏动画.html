@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>三羊开泰 · 丁未羊年开屏</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Liu+Jian+Mao+Cao&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe4;
+    --paper-deep:#eae2d0;
+    --ink:#2b2b2b;
+    --ink-soft:#5a5a58;
+    --ink-faint:#8f8d86;
+    --cinnabar:#b03a2e;
+    --cinnabar-deep:#8e2b21;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:"Noto Serif SC",serif;
+    background:
+      radial-gradient(120% 80% at 50% 0%, #f8f4ea 0%, var(--paper) 55%, var(--paper-deep) 100%);
+    color:var(--ink);
+    overflow:hidden;
+    user-select:none;
+  }
+  /* 宣纸纤维肌理 */
+  .paper-grain{
+    position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  }
+  .vignette{
+    position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:radial-gradient(90% 90% at 50% 46%, transparent 62%, rgba(120,105,80,.16) 100%);
+  }
+
+  .scene{position:fixed;inset:0;z-index:5;}
+
+  /* ---------- 一、墨滴晕开 ---------- */
+  .ink-drop{
+    position:absolute;left:50%;top:44%;width:14px;height:14px;
+    transform:translate(-50%,-50%) scale(0);
+    border-radius:46% 54% 52% 48% / 55% 47% 53% 45%;
+    background:radial-gradient(circle at 42% 38%, #1c1c1c, #3a3a38 60%, rgba(60,60,58,.0) 78%);
+    filter:blur(1px);opacity:0;
+  }
+  .play .ink-drop{animation:dropBloom 2.4s cubic-bezier(.2,.7,.3,1) .3s forwards;}
+  @keyframes dropBloom{
+    0%{transform:translate(-50%,-50%) scale(0);opacity:0;}
+    12%{opacity:.85;}
+    55%{transform:translate(-50%,-50%) scale(26);opacity:.28;filter:blur(6px);}
+    100%{transform:translate(-50%,-50%) scale(46);opacity:0;filter:blur(14px);}
+  }
+  .ink-ring{
+    position:absolute;left:50%;top:44%;width:20px;height:20px;border-radius:50%;
+    transform:translate(-50%,-50%) scale(0);opacity:0;
+    border:2px solid rgba(50,50,48,.5);filter:blur(2px);
+  }
+  .play .ink-ring{animation:ringOut 2s ease-out .55s forwards;}
+  @keyframes ringOut{
+    0%{transform:translate(-50%,-50%) scale(0);opacity:.6;}
+    100%{transform:translate(-50%,-50%) scale(30);opacity:0;}
+  }
+
+  /* ---------- 二、远山云雾 ---------- */
+  .mountains{
+    position:absolute;left:0;right:0;bottom:0;width:100%;height:46vh;min-height:260px;
+    opacity:0;
+  }
+  .play .mountains{animation:mountIn 2.6s ease 1.2s forwards;}
+  @keyframes mountIn{
+    0%{opacity:0;transform:translateY(24px);filter:blur(10px);}
+    100%{opacity:1;transform:translateY(0);filter:blur(0);}
+  }
+  .mist{
+    position:absolute;left:-10%;width:120%;height:70px;pointer-events:none;
+    background:linear-gradient(90deg, transparent, rgba(244,239,228,.9) 30%, rgba(244,239,228,.65) 60%, transparent);
+    filter:blur(10px);opacity:0;
+  }
+  .mist.m1{bottom:26vh;}
+  .mist.m2{bottom:12vh;height:56px;}
+  .play .mist{animation:mistIn 2s ease 2.2s forwards, mistDrift 16s ease-in-out 2.2s infinite alternate;}
+  @keyframes mistIn{to{opacity:.85;}}
+  @keyframes mistDrift{from{transform:translateX(-3%);}to{transform:translateX(3%);}}
+
+  /* ---------- 三、水墨羊 · 逐笔绘制 ---------- */
+  .sheep-wrap{
+    position:absolute;left:50%;bottom:16vh;transform:translateX(-58%);
+    width:min(430px,80vw);
+  }
+  .sheep{width:100%;height:auto;display:block;overflow:visible;}
+  .sheep .stroke{
+    fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:1200;stroke-dashoffset:1200;opacity:0;
+  }
+  .play .sheep .stroke{animation:brush 1.15s cubic-bezier(.45,.05,.35,1) forwards;}
+  @keyframes brush{
+    0%{stroke-dashoffset:1200;opacity:0;}
+    6%{opacity:1;}
+    100%{stroke-dashoffset:0;opacity:1;}
+  }
+  .sheep .wash{opacity:0;}
+  .play .sheep .wash{animation:washIn 1.6s ease forwards;}
+  @keyframes washIn{0%{opacity:0;}100%{opacity:.16;}}
+  .sheep .dot{opacity:0;transform:scale(0);transform-origin:center;transform-box:fill-box;}
+  .play .sheep .dot{animation:dotIn .5s cubic-bezier(.34,1.56,.64,1) forwards;}
+  @keyframes dotIn{to{opacity:1;transform:scale(1);}}
+
+  /* 墨点飞溅 */
+  .splat{position:absolute;border-radius:50%;background:var(--ink);opacity:0;filter:blur(.4px);}
+  .play .splat{animation:splatIn .6s ease-out forwards;}
+  @keyframes splatIn{
+    0%{opacity:0;transform:scale(0);}
+    60%{opacity:.55;}
+    100%{opacity:.35;transform:scale(1);}
+  }
+
+  /* ---------- 四、书法标题（竖排逐字落墨） ---------- */
+  .title-col{
+    position:absolute;top:7vh;right:9vw;display:flex;flex-direction:row-reverse;gap:18px;
+    align-items:flex-start;z-index:8;
+  }
+  .title-main{
+    writing-mode:vertical-rl;font-family:"Ma Shan Zheng","Noto Serif SC",serif;
+    font-size:clamp(56px,12vh,96px);line-height:1.06;color:var(--ink);letter-spacing:.06em;
+  }
+  .title-main span{
+    display:inline-block;opacity:0;filter:blur(8px);transform:scale(1.35);
+  }
+  .play .title-main span{animation:charInk .9s cubic-bezier(.2,.7,.3,1) forwards;}
+  @keyframes charInk{
+    0%{opacity:0;filter:blur(8px);transform:scale(1.35);}
+    60%{opacity:1;filter:blur(1px);}
+    100%{opacity:1;filter:blur(0);transform:scale(1);}
+  }
+  .title-side{
+    writing-mode:vertical-rl;font-family:"Liu Jian Mao Cao","Ma Shan Zheng",serif;
+    font-size:clamp(20px,3.4vh,28px);color:var(--ink-soft);letter-spacing:.28em;
+    margin-top:10px;opacity:0;
+  }
+  .play .title-side{animation:fadeUp 1.2s ease 5.6s forwards;}
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* ---------- 五、朱印 ---------- */
+  .seal{
+    position:absolute;top:calc(7vh + clamp(56px,12vh,96px) * 4.5);right:9vw;z-index:9;
+    width:58px;height:58px;background:var(--cinnabar);border-radius:7px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:inset 0 0 0 2.5px rgba(244,239,228,.85), inset 0 0 14px rgba(90,15,8,.55);
+    opacity:0;transform:scale(2.2) rotate(-14deg);
+  }
+  .seal span{
+    writing-mode:vertical-rl;font-family:"Ma Shan Zheng",serif;font-size:21px;
+    color:var(--paper);letter-spacing:3px;line-height:1;
+  }
+  .play .seal{animation:stamp .55s cubic-bezier(.3,1.4,.5,1) 6.3s forwards;}
+  @keyframes stamp{
+    0%{opacity:0;transform:scale(2.2) rotate(-14deg);}
+    62%{opacity:1;transform:scale(.94) rotate(-7deg);}
+    100%{opacity:.94;transform:scale(1) rotate(-8deg);}
+  }
+
+  /* ---------- 六、落款祝福 ---------- */
+  .blessing{
+    position:absolute;left:8vw;top:9vh;z-index:8;max-width:44vw;
+  }
+  .blessing .year{
+    font-family:"Liu Jian Mao Cao","Ma Shan Zheng",serif;
+    font-size:clamp(26px,4.6vh,38px);color:var(--ink);letter-spacing:.14em;opacity:0;
+  }
+  .blessing .lines{margin-top:14px;}
+  .blessing .lines p{
+    font-size:clamp(14px,2.2vh,17px);color:var(--ink-soft);letter-spacing:.22em;
+    line-height:2.15;opacity:0;
+  }
+  .play .blessing .year{animation:fadeUp 1.1s ease 6.7s forwards;}
+  .play .blessing .lines p:nth-child(1){animation:fadeUp 1.1s ease 7.1s forwards;}
+  .play .blessing .lines p:nth-child(2){animation:fadeUp 1.1s ease 7.45s forwards;}
+  .blessing .rule{
+    width:1px;height:0;background:linear-gradient(180deg,var(--ink-faint),transparent);
+    position:absolute;left:-18px;top:4px;
+  }
+  .play .blessing .rule{animation:ruleGrow 1.4s ease 6.7s forwards;}
+  @keyframes ruleGrow{to{height:150px;}}
+
+  /* ---------- 收尾 / 重播 ---------- */
+  .replay{
+    position:absolute;left:50%;bottom:max(30px, env(safe-area-inset-bottom));
+    transform:translateX(-50%);z-index:20;
+    border:1px solid rgba(60,58,52,.45);background:rgba(244,239,228,.7);
+    color:var(--ink-soft);font-family:"Noto Serif SC",serif;font-size:13px;
+    letter-spacing:.4em;text-indent:.4em;padding:10px 24px;border-radius:999px;
+    cursor:pointer;opacity:0;pointer-events:none;backdrop-filter:blur(4px);
+    transition:opacity 1s ease, background .3s ease, color .3s ease;
+  }
+  .replay:hover{background:var(--ink);color:var(--paper);}
+  .play .replay{animation:replayIn 1s ease 8.4s forwards;}
+  @keyframes replayIn{to{opacity:1;pointer-events:auto;}}
+
+  /* 落墨飞白笔触装饰（左下） */
+  .brush-mark{
+    position:absolute;left:4vw;bottom:6vh;width:min(220px,34vw);opacity:0;z-index:6;
+  }
+  .play .brush-mark{animation:fadeUp 1.6s ease 3.4s forwards;}
+  .brush-mark path{fill:none;stroke:var(--ink-faint);stroke-linecap:round;}
+
+  @media (max-width:640px){
+    .title-col{right:6vw;gap:12px;}
+    .seal{right:6vw;width:48px;height:48px;}
+    .seal span{font-size:17px;}
+    .blessing{left:7vw;max-width:46vw;}
+    .sheep-wrap{bottom:19vh;transform:translateX(-54%);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01s !important;animation-delay:0s !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- 宣纸肌理 -->
+<svg class="paper-grain" width="100%" height="100%">
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0.05 0"/></filter>
+  <rect width="100%" height="100%" filter="url(#grain)"/>
+</svg>
+<div class="vignette"></div>
+
+<div class="scene" id="scene">
+
+  <!-- 墨滴 -->
+  <div class="ink-drop"></div>
+  <div class="ink-ring"></div>
+
+  <!-- 远山 -->
+  <svg class="mountains" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="mFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9a978e" stop-opacity=".5"/><stop offset="1" stop-color="#9a978e" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="mMid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6f6d66" stop-opacity=".55"/><stop offset="1" stop-color="#6f6d66" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="mNear" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#45443f" stop-opacity=".6"/><stop offset="1" stop-color="#45443f" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+      <filter id="soft2"><feGaussianBlur stdDeviation="2"/></filter>
+    </defs>
+    <path filter="url(#soft)" fill="url(#mFar)" d="M0 250 Q120 140 260 210 Q340 120 470 190 Q560 100 700 185 Q800 130 920 200 Q1040 120 1200 215 L1200 420 L0 420 Z"/>
+    <path filter="url(#soft2)" fill="url(#mMid)" d="M0 320 Q150 220 300 290 Q420 200 560 280 Q700 210 850 285 Q1000 225 1200 300 L1200 420 L0 420 Z"/>
+    <path fill="url(#mNear)" d="M0 380 Q200 310 420 360 Q640 300 860 365 Q1030 320 1200 372 L1200 420 L0 420 Z"/>
+  </svg>
+  <div class="mist m1"></div>
+  <div class="mist m2"></div>
+
+  <!-- 水墨羊 -->
+  <div class="sheep-wrap">
+    <svg class="sheep" viewBox="0 0 440 340" aria-label="水墨画风格的羊">
+      <defs>
+        <filter id="rough">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
+        </filter>
+        <radialGradient id="bodyWash" cx="50%" cy="45%" r="60%">
+          <stop offset="0" stop-color="#3a3a38"/><stop offset="1" stop-color="#3a3a38" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <g filter="url(#rough)">
+        <!-- 淡墨体块 -->
+        <ellipse class="wash" style="animation-delay:3.6s" cx="248" cy="176" rx="118" ry="76" fill="url(#bodyWash)"/>
+
+        <!-- 羊毛轮廓：一笔连绵的云状团块 -->
+        <path class="stroke" style="animation-delay:2.1s;stroke-width:9"
+          d="M150 196 C132 186 130 160 150 150 C144 128 166 112 186 120 C192 98 222 92 238 106 C252 88 284 90 294 110 C318 100 342 116 338 140 C360 148 364 176 344 190 C354 208 338 228 314 224 C304 242 276 246 262 232 C244 248 214 246 204 230 C182 240 158 230 156 212 C146 208 146 200 150 196 Z"/>
+        <!-- 羊毛内部枯笔卷曲 -->
+        <path class="stroke" style="animation-delay:2.7s;stroke-width:4.5;opacity:.7"
+          d="M196 150 C206 138 226 140 230 154 M252 132 C266 124 282 132 282 146 M296 168 C310 164 320 176 314 188 M210 196 C222 188 238 194 240 206 M262 196 C274 190 288 198 286 210"/>
+        <!-- 头部 -->
+        <path class="stroke" style="animation-delay:3.15s;stroke-width:8"
+          d="M150 150 C128 142 106 150 98 168 C90 186 98 206 116 212 C132 218 150 212 156 198"/>
+        <!-- 弯角：盘旋一笔 -->
+        <path class="stroke" style="animation-delay:3.5s;stroke-width:7"
+          d="M118 150 C104 128 116 104 140 102 C160 100 172 116 166 132 C161 144 146 148 138 140 C132 133 136 122 144 121"/>
+        <!-- 耳 -->
+        <path class="stroke" style="animation-delay:3.85s;stroke-width:5.5"
+          d="M148 158 C160 150 172 152 176 162"/>
+        <!-- 前腿 -->
+        <path class="stroke" style="animation-delay:4.05s;stroke-width:7.5"
+          d="M196 238 L192 292 M186 292 L200 292"/>
+        <!-- 后腿 -->
+        <path class="stroke" style="animation-delay:4.25s;stroke-width:7.5"
+          d="M300 234 L306 290 M298 290 L314 290"/>
+        <!-- 尾 -->
+        <path class="stroke" style="animation-delay:4.45s;stroke-width:6"
+          d="M344 178 C358 172 366 180 362 192"/>
+        <!-- 地面横扫一笔（飞白） -->
+        <path class="stroke" style="animation-delay:4.6s;stroke-width:5;opacity:.5"
+          d="M96 302 C180 294 320 294 396 300"/>
+      </g>
+
+      <!-- 眼、鼻：浓墨点 -->
+      <circle class="dot" style="animation-delay:4.5s" cx="120" cy="176" r="5" fill="#1c1c1c"/>
+      <circle class="dot" style="animation-delay:4.62s" cx="103" cy="196" r="3.2" fill="#1c1c1c"/>
+    </svg>
+
+    <!-- 墨点飞溅 -->
+    <span class="splat" style="left:6%;top:70%;width:7px;height:7px;animation-delay:4.7s"></span>
+    <span class="splat" style="left:12%;top:82%;width:4px;height:4px;animation-delay:4.8s"></span>
+    <span class="splat" style="left:88%;top:76%;width:5px;height:5px;animation-delay:4.9s"></span>
+    <span class="splat" style="left:94%;top:64%;width:3px;height:3px;animation-delay:5s"></span>
+  </div>
+
+  <!-- 书法标题 -->
+  <div class="title-col">
+    <div class="title-main" aria-label="三羊开泰">
+      <span style="animation-delay:4.9s">三</span><span style="animation-delay:5.15s">羊</span><span style="animation-delay:5.4s">开</span><span style="animation-delay:5.65s">泰</span>
+    </div>
+    <div class="title-side">丁未羊年 · 恭贺新禧</div>
+  </div>
+
+  <!-- 朱印 -->
+  <div class="seal"><span>迎春</span></div>
+
+  <!-- 落款祝福 -->
+  <div class="blessing">
+    <div class="rule"></div>
+    <div class="year">岁次丁未 · 开春大吉</div>
+    <div class="lines">
+      <p>冬去春来，草木蔓发。</p>
+      <p>愿君如羊之温良，行之笃定，岁岁常安。</p>
+    </div>
+  </div>
+
+  <!-- 左下飞白笔触 -->
+  <svg class="brush-mark" viewBox="0 0 220 60" aria-hidden="true">
+    <path d="M8 40 C60 26 150 24 212 34" stroke-width="7" opacity=".5"/>
+    <path d="M20 48 C80 40 140 38 200 44" stroke-width="2.5" opacity=".4"/>
+  </svg>
+
+  <button class="replay" id="replay">重 播</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var scene = document.getElementById("scene");
+  var replay = document.getElementById("replay");
+
+  function play(){
+    scene.classList.remove("play");
+    /* 强制回流以重启全部 CSS 动画 */
+    void scene.offsetWidth;
+    scene.classList.add("play");
+  }
+
+  replay.addEventListener("click", play);
+  window.addEventListener("load", play);
+})();
+</script>
+</body>
+</html>
